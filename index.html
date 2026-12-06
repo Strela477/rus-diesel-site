@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rus-Diesel — Ремонт дизельной аппаратуры</title>
+<meta name="description" content="Диагностика и ремонт дизельных форсунок и топливной аппаратуры. Rus-Diesel.">
+<style>
+:root {
+  --bg:#101216;
+  --panel:#191d23;
+  --red:#ed1c2e;
+  --white:#f5f6f8;
+  --muted:#a0a5ae;
+  --line:#30353d;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
+}
+a {color:inherit;text-decoration:none}
+button,input,textarea {font:inherit}
+.container {width:min(1160px,90%);margin:auto}
+header {
+  position:sticky;top:0;z-index:10;
+  background:rgba(16,18,22,.95);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+.nav {
+  min-height:78px;display:flex;
+  align-items:center;justify-content:space-between;
+  gap:20px;
+}
+.logo {font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span {color:var(--red)}
+nav {display:flex;gap:25px;font-size:14px;color:#d4d6db}
+nav a:hover {color:var(--red)}
+.phone {font-weight:bold;white-space:nowrap}
+.btn {
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 22px;background:var(--red);
+  color:white;border:0;border-radius:4px;
+  font-weight:bold;cursor:pointer;transition:.2s;
+}
+.btn:hover {background:#c91022;transform:translateY(-2px)}
+.btn-outline {
+  background:transparent;border:1px solid #737983;
+}
+.btn-outline:hover {background:var(--red);border-color:var(--red)}
+.hero {
+  min-height:590px;display:flex;align-items:center;
+  background:
+  linear-gradient(90deg,rgba(12,14,18,.98),rgba(12,14,18,.78),rgba(12,14,18,.3)),
+  url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85') center/cover;
+  border-bottom:1px solid var(--line);
+}
+.hero-content {max-width:680px;padding:90px 0}
+.eyebrow {
+  color:var(--red);font-weight:bold;
+  letter-spacing:3px;text-transform:uppercase;
+  font-size:12px;margin-bottom:20px;
+}
+h1 {font-size:clamp(38px,6vw,66px);line-height:1.08;margin-bottom:25px}
+h1 span,.red {color:var(--red)}
+.hero p {color:#c1c5cd;font-size:18px;max-width:570px;margin-bottom:30px}
+.actions {display:flex;flex-wrap:wrap;gap:13px}
+.section {padding:85px 0}
+.section-title {font-size:clamp(29px,4vw,42px);margin-bottom:13px}
+.section-sub {color:var(--muted);max-width:650px;margin-bottom:38px}
+.search-box {
+  background:var(--panel);border:1px solid var(--line);
+  padding:30px;border-radius:8px;
+  display:grid;grid-template-columns:1fr auto;gap:12px;
+}
+input,textarea {
+  background:#101318;color:white;
+  border:1px solid #3b414b;border-radius:4px;
+  padding:15px;width:100%;outline:none;
+}
+input:focus,textarea:focus {border-color:var(--red)}
+.search-box small {grid-column:1/-1;color:var(--muted)}
+.grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service {
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:7px;overflow:hidden;transition:.25s;
+}
+.service:hover {border-color:var(--red);transform:translateY(-5px)}
+.service img {width:100%;height:190px;object-fit:cover}
+.service-body {padding:22px}
+.service h3 {font-size:20px;margin-bottom:10px}
+.service p {color:var(--muted);font-size:14px;margin-bottom:16px}
+.more {color:var(--red);font-weight:bold;font-size:14px}
+.dark-panel {
+  background:linear-gradient(120deg,#1d222a,#111419);
+  border:1px solid var(--line);border-radius:8px;padding:40px;
+}
+.advantages {display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.advantage {border-left:3px solid var(--red);padding:10px 20px}
+.advantage h3 {font-size:20px;margin-bottom:8px}
+.advantage p {color:var(--muted);font-size:14px}
+.steps {display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step {padding:22px;background:var(--panel);border:1px solid var(--line)}
+.step-number {font-size:32px;font-weight:900;color:var(--red)}
+.step p {color:var(--muted);font-size:14px;margin-top:8px}
+.contact-grid {display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.contact-form {display:grid;gap:13px}
+.contact-form textarea {min-height:120px;resize:vertical}
+.contact-info {padding:28px;background:var(--panel);border:1px solid var(--line)}
+.contact-info p {margin:17px 0;color:#d0d3d9}
+.contact-info a:hover {color:var(--red)}
+footer {border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
+.footer-inner {display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:850px) {
+  nav {display:none}
+  .grid {grid-template-columns:repeat(2,1fr)}
+  .advantages {grid-template-columns:1fr}
+  .steps {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px) {
+  .phone {display:none}
+  .hero {min-height:520px}
+  .hero-content {padding:65px 0}
+  .grid,.steps,.contact-grid {grid-template-columns:1fr}
+  .search-box {grid-template-columns:1fr}
+  .search-box small {grid-column:auto}
+  .section {padding:60px 0}
+  .dark-panel {padding:23px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">RUS<span>-</span>DIESEL</a>
+    <nav>
+      <a href="#home">Главная</a>
+      <a href="#services">Услуги</a>
+      <a href="#advantages">Преимущества</a>
+      <a href="#process">Как работаем</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+79951218222">+7 (995) 121-82-22</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">Профессиональная дизельная диагностика</div>
+      <h1>ТОЧНОСТЬ В КАЖДОЙ ДЕТАЛИ. <span>МОЩЬ В КАЖДОМ ДВИГАТЕЛЕ.</span></h1>
+      <p>Диагностика и ремонт дизельных форсунок и топливной аппаратуры. Находим причину неисправности и возвращаем технике надёжную работу.</p>
+      <div class="actions">
+        <a href="#contacts" class="btn">Оставить заявку</a>
+        <a href="#services" class="btn btn-outline">Наши услуги</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="search">
+ <div class="container">
+  <div class="eyebrow">Быстрый поиск</div>
+  <h2 class="section-title">Найдите свою <span class="red">форсунку</span></h2>
+  <p class="section-sub">Введите каталожный номер детали, чтобы отправить запрос специалисту.</p>
+  <form class="search-box" id="partForm">
+    <input id="partNumber" placeholder="Например, 0445120022" required>
+    <button class="btn" type="submit">НАЙТИ ДЕТАЛЬ</button>
+    <small>Если вы не знаете точный номер, отправьте нам фотографию детали или задайте вопрос специалисту.</small>
+  </form>
+ </div>
+</section>
+
+<section class="section" id="services">
+ <div class="container">
+  <div class="eyebrow">Что мы делаем</div>
+  <h2 class="section-title">Наши <span class="red">услуги</span></h2>
+  <p class="section-sub">Комплексная работа с дизельной топливной аппаратурой.</p>
+  <div class="grid">
+    <article class="service">
+      <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80" alt="Ремонт дизельной аппаратуры">
+      <div class="service-body">
+        <h3>Ремонт форсунок</h3>
+        <p>Диагностика и восстановление работоспособности дизельных форсунок.</p>
+        <a class="more" href="#contacts">Заказать ремонт →</a>
+      </div>
+    </article>
+    <article class="service">
+      <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Диагностика оборудования">
+      <div class="service-body">
+        <h3>Диагностика</h3>
+        <p>Проверка состояния топливной аппаратуры и выявление неисправностей.</p>
+        <a class="more" href="#contacts">Записаться →</a>
+      </div>
+    </article>
+    <article class="service">
+      <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="Техническое оборудование">
+      <div class="service-body">
+        <h3>Ремонт ТНВД</h3>
+        <p>Работы с топливными насосами высокого давления.</p>
+        <a class="more" href="#contacts">Узнать подробнее →</a>
+      </div>
+    </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="advantages">
+ <div class="container">
+  <div class="dark-panel">
+   <div class="eyebrow">Почему выбирают нас</div>
+   <h2 class="section-title">Надёжность начинается <span class="red">с деталей</span></h2>
+   <div class="advantages">
+    <div class="advantage">
+      <h3>Точная диагностика</h3>
+      <p>Определяем причину неисправности перед проведением ремонта.</p>
+    </div>
+    <div class="advantage">
+      <h3>Специализация</h3>
+      <p>Сосредоточены на дизельной топливной аппаратуре.</p>
+    </div>
+    <div class="advantage">
+      <h3>Контроль качества</h3>
+      <p>Проверяем результат выполненных работ.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="process">
+ <div class="container">
+  <div class="eyebrow">Простой процесс</div>
+  <h2 class="section-title">Как мы <span class="red">работаем</span></h2>
+  <p class="section-sub">От первого обращения до готовой детали.</p>
+  <div class="steps">
+   <div class="step"><div class="step-number">01</div><h3>Заявка</h3><p>Вы связываетесь с нами и описываете проблему.</p></div>
+   <div class="step"><div class="step-number">02</div><h3>Диагностика</h3><p>Проверяем деталь и определяем неисправность.</p></div>
+   <div class="step"><div class="step-number">03</div><h3>Ремонт</h3><p>Согласовываем стоимость и выполняем работы.</p></div>
+   <div class="step"><div class="step-number">04</div><h3>Проверка</h3><p>Контролируем результат и сообщаем о готовности.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="contacts">
+ <div class="container">
+  <div class="eyebrow">Свяжитесь с нами</div>
+  <h2 class="section-title">Обсудим вашу <span class="red">задачу?</span></h2>
+  <p class="section-sub">Оставьте контактные данные и опишите неисправность. Мы свяжемся с вами.</p>
+  <div class="contact-grid">
+   <form class="contact-form" id="contactForm">
+    <input id="clientName" placeholder="Ваше имя" required>
+    <input id="clientPhone" type="tel" placeholder="Номер телефона" required>
+    <textarea id="clientMessage" placeholder="Какая деталь нуждается в ремонте?"></textarea>
+    <button class="btn" type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
+    <small style="color:#999">Отправляя заявку, вы соглашаетесь на обработку персональных данных. Перед публикацией добавьте ссылку на политику конфиденциальности.</small>
+   </form>
+   <div class="contact-info">
+    <h3>RUS-DIESEL</h3>
+    <p>Профессиональная диагностика и ремонт дизельной топливной аппаратуры.</p>
+    <p>ТЕЛЕФОН<br><a href="tel:+79951218222">+7 (995) 121-82-22</a></p>
+    <p>СВЯЗЬ<br><a href="https://wa.me/79951218222" target="_blank" rel="noopener">Написать в WhatsApp →</a></p>
+    <a href="tel:+79951218222" class="btn">Позвонить нам</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <a class="logo" href="#home">RUS<span>-</span>DIESEL</a>
+  <span>© 2026 Rus-Diesel. Все права защищены.</span>
+  <a href="#home">Наверх ↑</a>
+ </div>
+</footer>
+
+<script>
+const phone = "79951218222";
+
+document.getElementById("partForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const number = document.getElementById("partNumber").value.trim();
+  if (!number) return;
+  const message = "Здравствуйте! Хочу узнать о наличии и ремонте форсунки. Каталожный номер: " + number;
+  window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message), "_blank");
+});
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const name = document.getElementById("clientName").value.trim();
+  const tel = document.getElementById("clientPhone").value.trim();
+  const details = document.getElementById("clientMessage").value.trim();
+  const message = "Здравствуйте! Новая заявка с сайта Rus-Diesel.%0AИмя: " +
+    encodeURIComponent(name) + "%0AТелефон: " +
+    encodeURIComponent(tel) + "%0AОписание: " +
+    encodeURIComponent(details);
+  window.open("https://wa.me/" + phone + "?text=" + message, "_blank");
+});
+</script>
+</body>
+</html>
